@@ -1,0 +1,23 @@
+/* Global base styles */
+html, body {
+	width: 100%;
+	max-width: 100vw;
+	overflow-x: hidden;
+	scroll-behavior: smooth;
+	-webkit-font-smoothing: antialiased;
+	-moz-osx-font-smoothing: grayscale;
+}
+
+/* Prevent images and svgs from causing horizontal overflow */
+img, picture, svg {
+	max-width: 100%;
+	height: auto;
+	display: block;
+}
+
+/* Ensure root doesn't allow horizontal scroll */
+#root {
+	width: 100%;
+	overflow-x: hidden;
+}
+
