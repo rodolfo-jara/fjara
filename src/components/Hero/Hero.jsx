@@ -2,6 +2,31 @@ import './Hero.css'
 import profileImg from '../../assets/fjara.png'
 import { FaGithub, FaLinkedin, FaWhatsapp } from 'react-icons/fa'
 
+const SOCIALS = [
+  {
+    icon: FaGithub,
+    href: 'https://github.com/tuusuario', // TODO: reemplazar con tu usuario real
+    label: 'GitHub',
+  },
+  {
+    icon: FaLinkedin,
+    href: 'https://linkedin.com/in/tuusuario', // TODO: reemplazar con tu perfil real
+    label: 'LinkedIn',
+  },
+  {
+    icon: FaWhatsapp,
+    href: 'https://wa.me/51974348854', // actualizado con tu número del CV
+    label: 'WhatsApp',
+  },
+
+]
+
+const STATS = [
+  { value: '2+', label: 'AÑOS EXP.' },
+  { value: '4+', label: 'PROYECTOS' }, // TODO: ajustar al número real de proyectos en tu portafolio
+  { value: '6+', label: 'CERTIFICACIONES' },
+]
+
 export default function Hero() {
   return (
     <section className="hero" id="sobre-mi">
@@ -11,10 +36,9 @@ export default function Hero() {
         <div className="hero-image">
           <img src={profileImg} alt="Foto de Fausto Jara" loading="lazy" />
           <button className="status-button">
-  <span className="status-dot"></span>
-  Disponible
-</button>
-
+            <span className="status-dot"></span>
+            Disponible
+          </button>
         </div>
 
         {/* DERECHA - TEXTO */}
@@ -24,71 +48,38 @@ export default function Hero() {
           </h1>
 
           <p>
-            Desarrollador Web enfocado en crear aplicaciones modernas,
+            Desarrollador Web Junior enfocado en crear aplicaciones modernas,
             eficientes y escalables. Me gusta construir soluciones
-            limpias usando React, .NET y buenas prácticas.
+            limpias usando Java, .NET, Spring Boot y buenas prácticas.
           </p>
 
-<div className="hero-socials">
-  <a
-    href="https://github.com/tuusuario"
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label="Perfil de GitHub de Fausto Jara"
-    title="GitHub"
-  >
-    <FaGithub />
-  </a>
-
-  <a
-    href="https://linkedin.com/in/tuusuario"
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label="Perfil de LinkedIn de Fausto Jara"
-    title="LinkedIn"
-  >
-    <FaLinkedin />
-  </a>
-
-  <a
-    href="https://wa.me/519XXXXXXXX"
-    target="_blank"
-    rel="noopener noreferrer"
-    aria-label="Enviar mensaje por WhatsApp a Fausto Jara"
-    title="WhatsApp"
-  >
-    <FaWhatsapp />
-  </a>
-</div>
-
+          <div className="hero-socials">
+            {SOCIALS.map(({ icon: Icon, href, label }) => (
+              <a
+                key={label}
+                href={href}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Perfil de ${label} de Fausto Jara`}
+                title={label}
+              >
+                <Icon />
+              </a>
+            ))}
+          </div>
         </div>
 
       </div>
 
       {/* STATS */}
-<div className="hero-stats">
-  <div className="stat-card">
-    <h2>5+</h2>
-    <span>AÑOS EXP.</span>
-  </div>
-
-  <div className="stat-card">
-    <h2>30+</h2>
-    <span>PROYECTOS</span>
-  </div>
-
-    <div className="stat-card">
-    <h2>30+</h2>
-    <span>PROYECTOS</span>
-  </div>
-
-    <div className="stat-card">
-    <h2>30+</h2>
-    <span>PROYECTOS</span>
-  </div>
-</div>
-
-
+      <div className="hero-stats">
+        {STATS.map(({ value, label }) => (
+          <div className="stat-card" key={label}>
+            <h2>{value}</h2>
+            <span>{label}</span>
+          </div>
+        ))}
+      </div>
 
     </section>
   )

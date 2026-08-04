@@ -1,5 +1,6 @@
 import './Projects.css'
-
+import bookstoreImg from '../../assets/bookstore_app_preview.png'
+import ratingImg from '../../assets/rating_app_preview.png'
 export default function Projects() {
   return (
     <section className="projects" id="proyectos">
@@ -18,7 +19,7 @@ export default function Projects() {
           {/* PROYECTO */}
           <article className="project-card">
             <div className="project-image">
-              <img src="https://assets.justinmind.com/wp-content/uploads/2021/11/web-design-portfolio-templates-eve.png" alt="Proyecto 1" />
+              <img src={bookstoreImg} alt="Proyecto 1" />
             </div>
 
             <div className="project-content">
@@ -36,14 +37,14 @@ export default function Projects() {
 
               <div className="project-actions">
                 <a href="#" target="_blank">Demo</a>
-                <a href="#" target="_blank">Código</a>
+                <a href="https://github.com/rodolfo-jara/bookshop" target="_blank">Código</a>
               </div>
             </div>
           </article>
           {/* PROYECTO */}
           <article className="project-card">
             <div className="project-image">
-              <img src="https://assets.justinmind.com/wp-content/uploads/2021/11/web-design-portfolio-templates-eve.png" alt="Proyecto 1" />
+               <img src={ratingImg} alt="Proyecto 1" />
             </div>
 
             <div className="project-content">
@@ -61,7 +62,7 @@ export default function Projects() {
 
               <div className="project-actions">
                 <a href="#" target="_blank">Demo</a>
-                <a href="#" target="_blank">Código</a>
+                <a href="https://github.com/rodolfo-jara/ProyectoSistemaDeCalificaciones" target="_blank">Código</a>
               </div>
             </div>
           </article>{/* PROYECTO */}
