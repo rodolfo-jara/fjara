@@ -1,40 +1,51 @@
 import './Contact.css'
 import { useState } from 'react'
-import { FaEnvelope, FaUser, FaCommentDots, FaCheckCircle, FaExclamationCircle } from 'react-icons/fa'
+import { FaEnvelope, FaWhatsapp, FaLinkedin, FaGithub, FaRegCopy, FaCheck, FaArrowRight } from 'react-icons/fa'
 
-// TODO: reemplaza con tu propio endpoint de Formspree
-// 1. Crea una cuenta en https://formspree.io
-// 2. Crea un formulario nuevo, te dará una URL tipo https://formspree.io/f/xxxxxxx
-const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xzeppkbk'
+const EMAIL = 'rjaralopez19@gmail.com'
+
+const CHANNELS = [
+  {
+    icon: FaEnvelope,
+    label: 'Correo',
+    value: EMAIL,
+    href: `mailto:${EMAIL}`,
+    action: 'Escribir correo',
+    copy: true,
+  },
+  {
+    icon: FaWhatsapp,
+    label: 'WhatsApp',
+    value: '+51 974 348 854',
+    href: 'https://wa.me/51974348854',
+    action: 'Abrir chat',
+  },
+  {
+    icon: FaLinkedin,
+    label: 'LinkedIn',
+    value: 'Fausto Jara',
+    href: 'https://linkedin.com/in/tuusuario', // TODO: reemplazar con tu perfil real
+    action: 'Ver perfil',
+  },
+  {
+    icon: FaGithub,
+    label: 'GitHub',
+    value: '@rodolfo-jara',
+    href: 'https://github.com/rodolfo-jara',
+    action: 'Ver repositorios',
+  },
+]
 
 export default function Contact() {
-  const [formData, setFormData] = useState({ name: '', email: '', message: '' })
-  const [status, setStatus] = useState('idle') // idle | sending | success | error
+  const [copied, setCopied] = useState(false)
 
-  function handleChange(e) {
-    const { name, value } = e.target
-    setFormData((prev) => ({ ...prev, [name]: value }))
-  }
-
-  async function handleSubmit(e) {
-    e.preventDefault()
-    setStatus('sending')
-
+  async function copyEmail() {
     try {
-      const res = await fetch(FORMSPREE_ENDPOINT, {
-        method: 'POST',
-        headers: { Accept: 'application/json' },
-        body: new FormData(e.target),
-      })
-
-      if (res.ok) {
-        setStatus('success')
-        setFormData({ name: '', email: '', message: '' })
-      } else {
-        setStatus('error')
-      }
+      await navigator.clipboard.writeText(EMAIL)
+      setCopied(true)
+      setTimeout(() => setCopied(false), 2000)
     } catch {
-      setStatus('error')
+      window.location.href = `mailto:${EMAIL}`
     }
   }
 
@@ -46,73 +57,47 @@ export default function Contact() {
           <h2>Contacto</h2>
           <p>
             ¿Tienes un proyecto en mente o una oportunidad?
-            Escríbeme y conversemos.
+            Escríbeme por el medio que prefieras y conversemos.
           </p>
         </div>
 
-        <form className="contact-form" onSubmit={handleSubmit}>
+        <div className="contact-grid">
+          {CHANNELS.map(({ icon: Icon, label, value, href, action, copy }) => {
+            const external = href.startsWith('http')
+            return (
+              <div className="contact-card" key={label}>
+                <a
+                  className="contact-card-link"
+                  href={href}
+                  {...(external && { target: '_blank', rel: 'noopener noreferrer' })}
+                >
+                  <span className="contact-icon"><Icon /></span>
+                  <span className="contact-label">{label}</span>
+                  <span className="contact-value">{value}</span>
+                  <span className="contact-action">
+                    {action} <FaArrowRight />
+                  </span>
+                </a>
 
-          <div className="field-card">
-            <label className="field-label" htmlFor="name">
-              <FaUser /> Nombre
-            </label>
-            <input
-              id="name"
-              type="text"
-              name="name"
-              placeholder="¿Cómo te llamas?"
-              value={formData.name}
-              onChange={handleChange}
-              required
-            />
-          </div>
+                {copy && (
+                  <button
+                    type="button"
+                    className={`copy-btn ${copied ? 'copied' : ''}`}
+                    onClick={copyEmail}
+                    aria-label="Copiar correo"
+                    title={copied ? '¡Copiado!' : 'Copiar correo'}
+                  >
+                    {copied ? <FaCheck /> : <FaRegCopy />}
+                  </button>
+                )}
+              </div>
+            )
+          })}
+        </div>
 
-          <div className="field-card">
-            <label className="field-label" htmlFor="email">
-              <FaEnvelope /> Correo
-            </label>
-            <input
-              id="email"
-              type="email"
-              name="email"
-              placeholder="tucorreo@ejemplo.com"
-              value={formData.email}
-              onChange={handleChange}
-              required
-            />
-          </div>
-
-          <div className="field-card textarea-card">
-            <label className="field-label" htmlFor="message">
-              <FaCommentDots /> Mensaje
-            </label>
-            <textarea
-              id="message"
-              name="message"
-              placeholder="Cuéntame sobre tu proyecto..."
-              value={formData.message}
-              onChange={handleChange}
-              required
-            />
-          </div>
-
-          <button type="submit" className="contact-btn" disabled={status === 'sending'}>
-            {status === 'sending' ? 'Enviando...' : 'Enviar mensaje'}
-          </button>
-
-          {status === 'success' && (
-            <p className="form-feedback success">
-              <FaCheckCircle /> ¡Mensaje enviado! Te responderé pronto.
-            </p>
-          )}
-
-          {status === 'error' && (
-            <p className="form-feedback error">
-              <FaExclamationCircle /> Hubo un problema. Intenta de nuevo o escríbeme directo a rjaralopez19@gmail.com
-            </p>
-          )}
-
-        </form>
+        <p className={`copy-toast ${copied ? 'visible' : ''}`} role="status">
+          <FaCheck /> Correo copiado al portapapeles
+        </p>
 
       </div>
     </section>

@@ -11,142 +11,230 @@
 }
 
 .section-sub {
-  color: #94a3b8;
+  color: var(--text-slate, #94a3b8);
   font-size: 1rem;
 }
 
-/* GRID */
+
+/* =========================
+   GRID
+   Escritorio: Backend + Frontend arriba, Móvil + Bases de datos al medio,
+   Herramientas a lo ancho.
+========================= */
+
 .skills-grid {
-  margin-top: 70px;
+  margin-top: 64px;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 40px;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+  text-align: left;
 }
 
-/* CARD */
+.skill-card--tools {
+  grid-column: 1 / -1;
+}
+
+
+/* =========================
+   TARJETA
+========================= */
+
 .skill-card {
-  padding: 40px 30px;
-  border-radius: 18px;
+  --accent: #3b82f6;
+  position: relative;
+  padding: 28px;
+  border-radius: 20px;
   background: rgba(15, 23, 42, 0.7);
   backdrop-filter: blur(14px);
-  border: 1px solid rgba(255,255,255,0.06);
-  transition: 0.4s ease;
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid rgba(255, 255, 255, 0.06);
+  overflow: hidden;
+  transition: transform 0.4s cubic-bezier(0.2, 0.8, 0.2, 1), border-color 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* Línea de color arriba de cada tarjeta */
+.skill-card::before {
+  content: '';
+  position: absolute;
+  inset: 0 0 auto 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
+  opacity: 0.5;
+  transition: opacity 0.4s ease;
 }
 
 .skill-card:hover {
-  transform: translateY(-8px);
+  transform: translateY(-4px);
+  border-color: color-mix(in srgb, var(--accent) 35%, transparent);
+  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.35),
+              0 0 40px color-mix(in srgb, var(--accent) 18%, transparent);
 }
 
-/* TITULO */
-.skill-card h3 {
-  font-size: 1.4rem;
-  margin-bottom: 25px;
+.skill-card:hover::before {
+  opacity: 1;
 }
 
-/* LISTA */
-.skill-list {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, max-content));
-  gap: 18px;
-  justify-content: center; /* center the list inside the card */
-}
 
-.skill-list span {
+/* =========================
+   ENCABEZADO DE TARJETA
+========================= */
+
+.skill-card-header {
   display: flex;
   align-items: center;
-  gap: 12px;
-  font-size: 0.95rem;
-  color: #cbd5f5;
+  gap: 14px;
+  margin-bottom: 22px;
 }
 
-/* Ensure icons and text are centered when list collapses to single column */
-.skill-list span {
+.skill-card-icon {
+  display: inline-flex;
+  align-items: center;
   justify-content: center;
+  width: 42px;
+  height: 42px;
+  flex-shrink: 0;
+  border-radius: 12px;
+  background: color-mix(in srgb, var(--accent) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--accent) 30%, transparent);
+  color: var(--accent);
+  font-size: 1.3rem;
 }
 
-/* ICONOS */
-.skill-list svg {
-  font-size: 1.4rem;
+.skill-card h3 {
+  margin: 0;
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: -0.01em;
 }
 
-/* GLOWS */
-.frontend:hover {
-  box-shadow: 0 0 40px rgba(59,130,246,0.35);
+.skill-count {
+  margin-left: auto;
+  min-width: 28px;
+  padding: 3px 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  color: var(--text-slate, #94a3b8);
+  font-size: 0.78rem;
+  font-weight: 600;
+  text-align: center;
 }
 
-.backend:hover {
-  box-shadow: 0 0 40px rgba(34,197,94,0.35);
+
+/* =========================
+   CHIPS DE TECNOLOGÍA
+========================= */
+
+.skill-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
 }
 
-.tools:hover {
-  box-shadow: 0 0 40px rgba(168,85,247,0.35);
+.skill-chip {
+  --brand: #94a3b8;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 9px 14px 9px 11px;
+  border-radius: 12px;
+  background: rgba(2, 6, 23, 0.55);
+  border: 1px solid rgba(255, 255, 255, 0.07);
+  color: #cbd5e1;
+  font-size: 0.92rem;
+  font-weight: 500;
+  line-height: 1.2;
+  transition: transform 0.25s ease, border-color 0.25s ease, background 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
 }
 
-/* RESPONSIVE: convert skills grid to a horizontal scroll-snap carousel on small screens */
+.skill-chip-icon {
+  flex-shrink: 0;
+  font-size: 1.2rem;
+  color: var(--brand);
+  transition: transform 0.25s ease;
+}
+
+.skill-chip:hover {
+  transform: translateY(-2px);
+  color: #fff;
+  border-color: color-mix(in srgb, var(--brand) 45%, transparent);
+  background: color-mix(in srgb, var(--brand) 8%, rgba(2, 6, 23, 0.7));
+  box-shadow: 0 8px 20px color-mix(in srgb, var(--brand) 14%, transparent);
+}
+
+.skill-chip:hover .skill-chip-icon {
+  transform: scale(1.12);
+}
+
+
+/* =========================
+   TABLETS Y CELULARES
+========================= */
 
 @media (max-width: 900px) {
   .skills {
     padding: 80px 16px;
-    max-width: 900px;
   }
 
   .skills-grid {
-    display: flex;
-    flex-direction: row;
-    gap: 20px;
-    overflow-x: auto;
-    scroll-snap-type: x mandatory;
-    -webkit-overflow-scrolling: touch;
-    padding-bottom: 8px;
-    margin-top: 40px;
+    grid-template-columns: 1fr;
+    gap: 18px;
+    margin-top: 44px;
   }
 
   .skill-card {
-    min-width: 72%;
-    flex: 0 0 72%;
-    scroll-snap-align: center;
-    margin-right: 8px;
-    padding: 28px 20px;
-  }
-
-  .skill-card:last-child {
-    margin-right: 24px;
-  }
-
-  /* hide scrollbar for WebKit but keep native scrolling */
-  .skills-grid::-webkit-scrollbar {
-    display: none;
-    height: 8px;
+    padding: 24px 20px;
   }
 }
 
 @media (max-width: 480px) {
   .skills {
-    padding: 60px 12px;
-    max-width: 100%;
+    padding: 60px 14px;
+  }
+
+  .section-title {
+    font-size: 1.9rem;
   }
 
   .skill-card {
-    min-width: 86%;
-    flex: 0 0 86%;
-    padding: 20px 16px;
+    padding: 22px 16px;
+    border-radius: 18px;
+  }
+
+  .skill-card-header {
+    margin-bottom: 18px;
   }
 
   .skill-card h3 {
     font-size: 1.1rem;
-    margin-bottom: 16px;
   }
 
   .skill-list {
-    grid-template-columns: 1fr;
-    gap: 10px;
+    gap: 8px;
   }
 
-  .skill-list span {
-    font-size: 0.9rem;
+  .skill-chip {
+    padding: 8px 12px 8px 10px;
+    font-size: 0.86rem;
+    gap: 8px;
   }
 
-  .skills-grid {
-    gap: 14px;
+  .skill-chip-icon {
+    font-size: 1.05rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .skill-card,
+  .skill-chip,
+  .skill-chip-icon {
+    transition: none;
+  }
+
+  .skill-card:hover,
+  .skill-chip:hover {
+    transform: none;
   }
 }

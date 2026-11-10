@@ -1,6 +1,8 @@
 import './Hero.css'
 import profileImg from '../../assets/fjara.png'
-import { FaGithub, FaLinkedin, FaWhatsapp } from 'react-icons/fa'
+import { FaGithub, FaLinkedin, FaWhatsapp, FaJava, FaArrowRight } from 'react-icons/fa'
+import { SiSpringboot, SiPostgresql, SiDocker } from 'react-icons/si'
+import { TbApi } from 'react-icons/tb'
 
 const SOCIALS = [
   {
@@ -21,15 +23,19 @@ const SOCIALS = [
 
 ]
 
-const STATS = [
-  { value: '2+', label: 'AÑOS EXP.' },
-  { value: '4+', label: 'PROYECTOS' }, // TODO: ajustar al número real de proyectos en tu portafolio
-  { value: '6+', label: 'CERTIFICACIONES' },
+// Tecnologías principales (la lista completa está en la sección Tecnologías).
+// color: color de marca que aparece, aclarado, al pasar el mouse.
+const STACK = [
+  { name: 'Java', icon: FaJava, color: '#ED8B00' },
+  { name: 'Spring Boot', icon: SiSpringboot, color: '#6DB33F' },
+  { name: 'PostgreSQL', icon: SiPostgresql, color: '#4169E1' },
+  { name: 'Docker', icon: SiDocker, color: '#2496ED' },
+  { name: 'APIs REST', icon: TbApi, color: '#94A3B8' },
 ]
 
 export default function Hero() {
   return (
-    <section className="hero" id="sobre-mi">
+    <section className="hero" id="inicio">
       <div className="hero-container">
 
         {/* IZQUIERDA - FOTO */}
@@ -48,10 +54,19 @@ export default function Hero() {
           </h1>
 
           <p>
-            Desarrollador Web Junior enfocado en crear aplicaciones modernas,
-            eficientes y escalables. Me gusta construir soluciones
-            limpias usando Java, .NET, Spring Boot y buenas prácticas.
+            Estudio Ingeniería de Sistemas en la UPC y me enfoco en backend
+            con Java y Spring Boot. También hago web con React y Next.js,
+            y apps móviles con Flutter.
           </p>
+
+          <div className="hero-actions">
+            <a href="#proyectos" className="hero-btn hero-btn--primary">
+              Ver proyectos <FaArrowRight aria-hidden="true" />
+            </a>
+            <a href="#contact" className="hero-btn hero-btn--ghost">
+              Contactar
+            </a>
+          </div>
 
           <div className="hero-socials">
             {SOCIALS.map(({ icon: Icon, href, label }) => (
@@ -71,14 +86,17 @@ export default function Hero() {
 
       </div>
 
-      {/* STATS */}
-      <div className="hero-stats">
-        {STATS.map(({ value, label }) => (
-          <div className="stat-card" key={label}>
-            <h2>{value}</h2>
-            <span>{label}</span>
-          </div>
-        ))}
+      {/* STACK PRINCIPAL */}
+      <div className="hero-stack">
+        <p className="hero-stack-label" id="hero-stack-label">Stack principal</p>
+        <ul className="hero-stack-list" aria-labelledby="hero-stack-label">
+          {STACK.map(({ name, icon: Icon, color }) => (
+            <li key={name} style={{ '--brand': color }}>
+              <Icon aria-hidden="true" />
+              <span>{name}</span>
+            </li>
+          ))}
+        </ul>
       </div>
 
     </section>
