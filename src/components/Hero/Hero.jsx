@@ -1,5 +1,5 @@
 import './Hero.css'
-import profileImg from '../../assets/fjara.png'
+import profileImg from '../../assets/fjara.webp'
 import { FaGithub, FaLinkedin, FaWhatsapp, FaJava, FaArrowRight } from 'react-icons/fa'
 import { SiSpringboot, SiPostgresql, SiDocker } from 'react-icons/si'
 import { TbApi } from 'react-icons/tb'

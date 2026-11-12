@@ -51,21 +51,19 @@
   box-shadow: none;
   border-radius: 0;
 
- /* 🔥 DESVANECIDO FUERTE */
-  -webkit-mask-image: linear-gradient(
-    to bottom,
-    rgba(0,0,0,1) 0%,
-    rgba(0,0,0,1) 45%,
-    rgba(0,0,0,0.6) 55%,
-    rgba(0,0,0,0) 80%
-  );
-  mask-image: linear-gradient(
-    to bottom,
-    rgba(0,0,0,1) 0%,
-    rgba(0,0,0,1) 45%,
-    rgba(0,0,0,0.6) 55%,
-    rgba(0,0,0,0) 80%
-  );
+ /* Desvanecido en todos los bordes: la foto tiene fondo negro
+    y así se funde con el fondo de la página */
+  -webkit-mask-image:
+    linear-gradient(to bottom, transparent 0%, #000 12%, #000 60%, transparent 92%),
+    linear-gradient(to right, transparent 0%, #000 18%, #000 82%, transparent 100%);
+  -webkit-mask-composite: source-in;
+  mask-image:
+    linear-gradient(to bottom, transparent 0%, #000 12%, #000 60%, transparent 92%),
+    linear-gradient(to right, transparent 0%, #000 18%, #000 82%, transparent 100%);
+  mask-composite: intersect;
+
+  /* El negro puro de la foto toma el color del fondo de la página */
+  mix-blend-mode: lighten;
 }
 
 
@@ -370,6 +368,7 @@ transition: border-color 0.25s ease, box-shadow 0.25s ease;
 
   .hero-image {
     order: 0;
+    margin-top: 56px; /* espacio bajo el menú fijo */
   }
 
   .hero-image img {
